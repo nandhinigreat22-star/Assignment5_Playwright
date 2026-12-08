@@ -1,4 +1,3 @@
-
 name: Playwright Tests
 
 on:
@@ -30,6 +29,9 @@ jobs:
 
       - name: Run Playwright tests
         run: npx playwright test
+        env:
+          RB_USERNAME: ${{ secrets.RB_USERNAME }}
+          RB_PASSWORD: ${{ secrets.RB_PASSWORD }}
 
       - name: Upload HTML report
         if: always()
